@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Oluwadamilola ❤️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+
+  .card {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 36px;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.5;
+    animation: fadeIn 3s ease;
+  }
+
+  .buttons {
+    margin-top: 25px;
+  }
+
+  button {
+    padding: 14px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255,255,255,0.7);
+  }
+
+  .yes {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  .no {
+    background-color: #ffffff;
+    color: #ff4d6d;
+    position: relative;
+  }
+
+  #response {
+    margin-top: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 50px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    color: #ff4d6d;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    top: 0;
+    animation: confettiFall 3s linear infinite;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+</style>
+</head>
+<body onclick="playMusic()">
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b1c9c95f7.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Oluwadamilola ❤️</h1>
+  <p>
+    From the moment I thought about Valentine’s Day,<br>
+    your name was the only one in my heart.
+  </p>
+
+  <p>
+    So I’ll ask you properly…<br><br>
+    <strong>Will you be my Valentine?</strong>
+  </p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onclick="noClicked()">No 🙈">No 🙈</button>
+  </div>
+
+  <div id="response"></div>
+</div>
+
+<script>
+let musicPlayed = false;
+
+// Background music
+function playMusic() {
+  if (!musicPlayed) {
+    document.getElementById("bgMusic").play();
+    musicPlayed = true;
+  }
+}
+
+// Google Form pre-filled URLs
+const formYes = "https://docs.google.com/forms/d/e/1FAIpQLScndT82dF_LJv9aKwg5VcZP1ZBTW6aSpeoOnBhmchwPSMF8Ow/viewform?usp=pp_url&entry.667499335=YES";
+const formNo  = "https://docs.google.com/forms/d/e/1FAIpQLScndT82dF_LJv9aKwg5VcZP1ZBTW6aSpeoOnBhmchwPSMF8Ow/viewform?usp=pp_url&entry.667499335=NO";
+
+// Generate floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (12 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (4 + Math.random()*4) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => document.body.removeChild(heart), 8000);
+}
+setInterval(createHeart, 500);
+
+// Confetti function
+function createConfetti() {
+  for(let i=0;i<50;i++){
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random()*window.innerWidth + 'px';
+    confetti.style.background = `hsl(${Math.random()*360},70%,70%)`;
+    confetti.style.animationDuration = (2+Math.random()*2) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=>document.body.removeChild(confetti),4000);
+  }
+}
+
+// YES clicked
+function yesClicked() {
+  document.getElementById("response").innerHTML = "Yay!! 💖 Valentine’s Day is officially ours 🥰";
+  window.open(formYes,'_blank'); // submit to Google Form
+  createConfetti();
+}
+
+// NO clicked
+function noClicked() {
+  document.getElementById("response").innerHTML = "That’s okay 💔 Thank you for being honest.";
+  window.open(formNo,'_blank'); // submit to Google Form
+}
+
+</script>
+
+</body>
+</html>
